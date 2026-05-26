@@ -35,27 +35,39 @@ const reviews = [
   },
 ];
 
-function ReviewCard({ text, author, since }: { text: string; author: string; since: string }) {
+function ReviewCard({
+  text,
+  author,
+  since,
+}: {
+  text: string;
+  author: string;
+  since: string;
+}) {
   return (
-    <div className="w-[320px] md:w-[380px] flex-shrink-0 mx-3">
-      <div className="h-full bg-[#111111] border border-white/[0.06] rounded-none p-7 flex flex-col justify-between hover:border-primary/20 transition-colors duration-500">
+    <div className="w-[280px] sm:w-[340px] flex-shrink-0 mx-3">
+      <div className="h-full bg-[#111111] border border-white/[0.05] p-6 flex flex-col justify-between hover:border-primary/20 transition-colors duration-500">
         <div>
-          <div className="flex gap-1 mb-5">
+          <div className="flex gap-1 mb-4">
             {[1, 2, 3, 4, 5].map((s) => (
-              <Star key={s} size={13} fill="currentColor" className="text-primary/70" />
+              <Star key={s} size={12} fill="currentColor" className="text-primary/65" />
             ))}
           </div>
-          <p className="text-muted-foreground font-sans text-sm leading-[1.75] italic">
+          <p className="text-muted-foreground font-sans text-sm leading-[1.8] italic">
             &ldquo;{text}&rdquo;
           </p>
         </div>
-        <div className="mt-6 pt-5 border-t border-white/[0.05] flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
-            <span className="font-serif text-xs font-bold text-primary">{author[0]}</span>
+        <div className="mt-5 pt-4 border-t border-white/[0.04] flex items-center gap-3">
+          <div className="w-7 h-7 flex-shrink-0 border border-primary/20 flex items-center justify-center">
+            <span className="font-serif text-xs font-bold text-primary/80">
+              {author[0]}
+            </span>
           </div>
           <div>
-            <span className="block font-serif font-bold text-foreground/90 text-sm">{author}</span>
-            <span className="block font-sans text-muted-foreground/50 text-[0.65rem] tracking-wide uppercase mt-0.5">
+            <span className="block font-serif font-bold text-foreground/85 text-sm">
+              {author}
+            </span>
+            <span className="block font-sans text-muted-foreground/40 text-[0.6rem] tracking-wide uppercase mt-0.5">
               {since}
             </span>
           </div>
@@ -71,9 +83,9 @@ export function Reviews() {
   return (
     <section
       id="reviews"
-      className="py-24 md:py-32 bg-background relative overflow-hidden border-t border-border"
+      className="py-20 md:py-28 bg-background relative overflow-hidden border-t border-border"
     >
-      <div className="container mx-auto px-4 md:px-6 mb-16">
+      <div className="container mx-auto px-4 md:px-6 mb-14">
         <div className="text-center">
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -88,7 +100,7 @@ export function Reviews() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6"
+            className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-4"
           >
             O Que Nossos Clientes Dizem
           </motion.h2>
@@ -102,15 +114,14 @@ export function Reviews() {
         </div>
       </div>
 
-      <div className="relative w-full overflow-hidden pb-6">
-        <div className="absolute top-0 bottom-0 left-0 w-20 md:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute top-0 bottom-0 right-0 w-20 md:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+      <div className="relative w-full overflow-hidden pb-4">
+        {/* Fade masks */}
+        <div className="absolute top-0 bottom-0 left-0 w-16 sm:w-32 md:w-48 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute top-0 bottom-0 right-0 w-16 sm:w-32 md:w-48 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
 
         <div
           className="flex w-max"
-          style={{
-            animation: "reviewScroll 50s linear infinite",
-          }}
+          style={{ animation: "reviewScroll 55s linear infinite" }}
           onMouseEnter={(e) => {
             (e.currentTarget as HTMLElement).style.animationPlayState = "paused";
           }}
@@ -126,7 +137,7 @@ export function Reviews() {
 
       <style>{`
         @keyframes reviewScroll {
-          0% { transform: translateX(0); }
+          0%   { transform: translateX(0); }
           100% { transform: translateX(calc(-50%)); }
         }
       `}</style>

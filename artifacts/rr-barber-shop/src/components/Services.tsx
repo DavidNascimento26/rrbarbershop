@@ -50,7 +50,7 @@ export function Services() {
   };
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-card relative border-t border-border">
+    <section id="services" className="pt-10 pb-20 md:pt-10 md:pb-28 bg-card relative border-t border-border">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
           <motion.p
