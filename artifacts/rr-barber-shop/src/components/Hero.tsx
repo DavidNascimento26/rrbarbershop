@@ -1,82 +1,110 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Scissors } from "lucide-react";
 
 export function Hero() {
   return (
-    <section id="home" className="relative h-[100dvh] min-h-[600px] w-full flex items-center justify-center overflow-hidden bg-background">
-      {/* Background Texture/Overlay */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-card/40 via-background to-background" />
-      
-      {/* Animated Grain */}
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay" 
-           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}>
+    <section
+      id="home"
+      className="relative h-[100dvh] min-h-[640px] w-full flex items-center justify-center overflow-hidden bg-background"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(183,183,183,0.07),transparent)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_50%_110%,rgba(183,183,183,0.04),transparent)]" />
+
+      <div
+        className="absolute inset-0 opacity-[0.025] pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: "repeat",
+          backgroundSize: "180px",
+        }}
+      />
+
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+        <span
+          className="font-serif font-bold text-foreground/[0.025] leading-none"
+          style={{ fontSize: "clamp(12rem, 35vw, 32rem)", letterSpacing: "-0.02em" }}
+        >
+          RR
+        </span>
       </div>
 
       <div className="container relative z-10 mx-auto px-4 text-center flex flex-col items-center">
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mb-8 text-primary opacity-80"
+          initial={{ opacity: 0, scaleX: 0 }}
+          animate={{ opacity: 1, scaleX: 1 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
+          className="w-12 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent mb-10"
+        />
+
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="text-xs font-sans font-medium tracking-[0.35em] text-primary/70 uppercase mb-8"
         >
-          <Scissors size={48} strokeWidth={1} className="mx-auto" />
-        </motion.div>
+          Campina Grande · Paraíba
+        </motion.p>
 
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground max-w-4xl mx-auto leading-tight mb-6"
+          transition={{ duration: 0.9, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="font-serif font-bold text-foreground leading-[1.08] mb-6 max-w-4xl mx-auto"
+          style={{ fontSize: "clamp(2.6rem, 7vw, 5.5rem)" }}
         >
-          Mais que um corte, <br className="hidden md:block" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-white">uma experiência.</span>
+          Mais que um corte,{" "}
+          <span className="text-transparent bg-clip-text bg-gradient-to-br from-primary via-white/90 to-primary/60">
+            uma experiência.
+          </span>
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-lg md:text-xl text-muted-foreground font-sans max-w-2xl mx-auto mb-10"
+          transition={{ duration: 0.8, delay: 0.55 }}
+          className="text-base md:text-lg text-muted-foreground font-sans font-light max-w-xl mx-auto mb-12 leading-relaxed"
         >
-          Barba, cabelo e estilo com atendimento premium em Campina Grande.
+          Barba, cabelo e estilo com atendimento premium.
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto"
         >
           <a
             href="https://wa.me/5583998854106"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-8 py-4 bg-primary text-background font-medium rounded text-lg hover:bg-white transition-all shadow-[0_0_20px_rgba(183,183,183,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
+            data-testid="btn-agendar-hero"
+            className="px-9 py-4 bg-primary text-[#090909] font-sans font-semibold text-sm tracking-widest uppercase rounded-none transition-all duration-300 hover:bg-white hover:shadow-[0_0_40px_rgba(255,255,255,0.25)] active:scale-[0.98]"
           >
             Agendar horário
           </a>
           <a
             href="#services"
-            className="px-8 py-4 bg-transparent border border-border text-foreground font-medium rounded text-lg hover:border-primary hover:text-primary transition-colors"
+            data-testid="btn-servicos-hero"
+            className="px-9 py-4 bg-transparent border border-white/15 text-foreground/80 font-sans font-medium text-sm tracking-widest uppercase rounded-none transition-all duration-300 hover:border-primary/50 hover:text-primary active:scale-[0.98]"
           >
             Conhecer serviços
           </a>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        transition={{ delay: 2, duration: 1.2 }}
+        className="absolute bottom-9 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
       >
-        <span className="text-xs tracking-widest text-muted-foreground uppercase font-sans">Role para baixo</span>
+        <span className="text-[0.6rem] tracking-[0.4em] text-muted-foreground/40 uppercase font-sans">
+          Rolar
+        </span>
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-          className="w-px h-12 bg-gradient-to-b from-primary/50 to-transparent"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ repeat: Infinity, duration: 2.2, ease: "easeInOut" }}
+          className="w-px h-10 bg-gradient-to-b from-primary/40 to-transparent"
         />
       </motion.div>
     </section>

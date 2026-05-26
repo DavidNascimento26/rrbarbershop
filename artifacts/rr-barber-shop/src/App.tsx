@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -10,8 +11,12 @@ import { Footer } from "@/components/Footer";
 import { InitialLoader } from "@/components/InitialLoader";
 
 function App() {
+  useEffect(() => {
+    document.documentElement.classList.add("dark");
+  }, []);
+
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-background">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-foreground">
       <InitialLoader />
       <Navbar />
       <main>

@@ -1,6 +1,6 @@
-import React, { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
+import { motion, AnimatePresence, useInView, type Variants } from "framer-motion";
+import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 
 import img1 from "@assets/IMG_20260526_115246_1779809039277.jpg";
 import img2 from "@assets/IMG_20260526_115312_1779809039252.jpg";
@@ -16,57 +16,76 @@ import img11 from "@assets/IMG_20260526_115540_1779809039072.jpg";
 import img12 from "@assets/IMG_20260526_115552_1779809039053.jpg";
 import img13 from "@assets/IMG_20260526_115604_1779809039020.jpg";
 
-const images = [img1, img2, img3, img4, img5, img6, img7, img8, img9, img10, img11, img12, img13];
+const images = [
+  img1, img2, img3, img4, img5, img6, img7,
+  img8, img9, img10, img11, img12, img13,
+];
 
 export function Gallery() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.1 });
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.05 });
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
+  const openLightbox = (idx: number) => setLightboxIndex(idx);
+  const closeLightbox = () => setLightboxIndex(null);
+
+  const goPrev = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setLightboxIndex((prev) => (prev !== null ? (prev - 1 + images.length) % images.length : null));
+  }, []);
+
+  const goNext = useCallback((e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    setLightboxIndex((prev) => (prev !== null ? (prev + 1) % images.length : null));
+  }, []);
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") goPrev();
+      else if (e.key === "ArrowRight") goNext();
+      else if (e.key === "Escape") closeLightbox();
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [lightboxIndex, goPrev, goNext]);
+
+  const containerVariants: Variants = {
+    hidden: {},
+    visible: { transition: { staggerChildren: 0.04 } },
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
-  const handlePrev = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (openIndex !== null) {
-      setOpenIndex((openIndex - 1 + images.length) % images.length);
-    }
-  };
-
-  const handleNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (openIndex !== null) {
-      setOpenIndex((openIndex + 1) % images.length);
-    }
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, scale: 0.92 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
   };
 
   return (
-    <section id="gallery" className="py-24 md:py-32 bg-card relative border-t border-border">
+    <section id="gallery" className="py-24 md:py-28 bg-background relative border-t border-border">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-16">
-          <motion.h2 
+        <div className="text-center mb-14">
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6"
+            className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4"
           >
             Nossa Galeria
           </motion.h2>
-          <motion.div 
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15 }}
+            className="text-muted-foreground font-sans mb-6"
+          >
+            Clique em qualquer foto para visualizar em tela cheia
+          </motion.p>
+          <motion.div
             initial={{ opacity: 0, scaleX: 0 }}
             whileInView={{ opacity: 1, scaleX: 1 }}
             viewport={{ once: true }}
-            className="w-16 h-1 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto" 
+            className="w-16 h-px bg-gradient-to-r from-transparent via-primary to-transparent mx-auto"
           />
         </div>
 
@@ -75,69 +94,96 @@ export function Gallery() {
           variants={containerVariants}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4"
+          className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-1.5 md:gap-2"
         >
           {images.map((src, idx) => (
-            <motion.div
+            <motion.button
               key={idx}
               variants={itemVariants}
-              className="break-inside-avoid relative overflow-hidden rounded-lg cursor-pointer group"
-              onClick={() => setOpenIndex(idx)}
+              onClick={() => openLightbox(idx)}
+              data-testid={`gallery-thumb-${idx}`}
+              className="group relative aspect-square overflow-hidden rounded-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+              aria-label={`Abrir foto ${idx + 1} em tela cheia`}
             >
               <img
                 src={src}
-                alt={`Galeria ${idx + 1}`}
-                className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
+                alt={`RR Barber Shop — foto ${idx + 1}`}
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 loading="lazy"
+                decoding="async"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                <span className="text-primary font-serif italic text-lg opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
-                  Ver imagem
-                </span>
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-300 flex items-center justify-center">
+                <ZoomIn
+                  size={22}
+                  className="text-white opacity-0 group-hover:opacity-100 transition-all duration-300 transform scale-75 group-hover:scale-100 drop-shadow-lg"
+                />
               </div>
-            </motion.div>
+              <div className="absolute inset-0 ring-1 ring-inset ring-white/0 group-hover:ring-primary/30 rounded-sm transition-all duration-300" />
+            </motion.button>
           ))}
         </motion.div>
       </div>
 
-      {/* Lightbox */}
       <AnimatePresence>
-        {openIndex !== null && (
+        {lightboxIndex !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={() => setOpenIndex(null)}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center"
+            onClick={closeLightbox}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Visualizador de imagem"
           >
+            <div className="absolute inset-0 bg-black/96 backdrop-blur-sm" />
+
             <button
-              className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors"
-              onClick={() => setOpenIndex(null)}
+              data-testid="lightbox-close"
+              onClick={closeLightbox}
+              className="absolute top-5 right-5 z-10 p-2 text-white/60 hover:text-white transition-colors rounded-full hover:bg-white/10"
+              aria-label="Fechar"
             >
-              <X size={32} />
+              <X size={28} />
             </button>
-            
+
+            <div className="absolute top-5 left-1/2 -translate-x-1/2 z-10">
+              <span className="text-white/50 text-sm font-sans tracking-widest tabular-nums">
+                {lightboxIndex + 1} / {images.length}
+              </span>
+            </div>
+
             <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white/50 hover:text-white rounded-full transition-colors backdrop-blur-md"
-              onClick={handlePrev}
+              data-testid="lightbox-prev"
+              onClick={goPrev}
+              className="absolute left-3 md:left-6 z-10 p-3 text-white/60 hover:text-white transition-colors rounded-full hover:bg-white/10"
+              aria-label="Foto anterior"
             >
               <ChevronLeft size={32} />
             </button>
-            
-            <motion.img
-              key={openIndex}
-              src={images[openIndex]}
-              alt={`Vista ${openIndex + 1}`}
-              className="max-w-full max-h-[90vh] object-contain rounded"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
+
+            <motion.div
+              key={lightboxIndex}
+              initial={{ opacity: 0, scale: 0.96, y: 8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: "easeOut" }}
+              className="relative z-10 max-w-[90vw] max-h-[85vh] flex items-center justify-center"
               onClick={(e) => e.stopPropagation()}
-            />
-            
+            >
+              <img
+                src={images[lightboxIndex]}
+                alt={`RR Barber Shop — foto ${lightboxIndex + 1}`}
+                className="max-w-full max-h-[85vh] object-contain rounded shadow-2xl"
+                draggable={false}
+              />
+            </motion.div>
+
             <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/50 text-white/50 hover:text-white rounded-full transition-colors backdrop-blur-md"
-              onClick={handleNext}
+              data-testid="lightbox-next"
+              onClick={goNext}
+              className="absolute right-3 md:right-6 z-10 p-3 text-white/60 hover:text-white transition-colors rounded-full hover:bg-white/10"
+              aria-label="Próxima foto"
             >
               <ChevronRight size={32} />
             </button>
