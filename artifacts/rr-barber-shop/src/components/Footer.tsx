@@ -20,7 +20,9 @@ export function Footer() {
 
         <div className="flex gap-7 mb-10">
           <a
-            href="#"
+            href="https://www.instagram.com/rrbarbershopcg2"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Instagram"
             className="text-muted-foreground/50 hover:text-primary transition-all duration-300 hover:scale-110"
           >
